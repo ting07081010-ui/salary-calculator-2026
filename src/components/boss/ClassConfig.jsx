@@ -101,6 +101,7 @@ const ClassConfig = memo(({
                 <button
                     onClick={() => onRemove(teacherId, cls.id)}
                     className="boss-remove-class-btn"
+                    aria-label={`移除班級 ${cls.id}`}
                 >
                     Remove
                 </button>
