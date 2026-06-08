@@ -1,7 +1,3 @@
-# Palette's Journal
-
-A collection of critical UX and Accessibility learnings.
-
-## 2024-05-23 - Unique Labels in Lists
-**Learning:** Screen readers announce controls by their accessible name. In lists of identical items (like class cards), generic labels like "Delete" or "Hours" become ambiguous ("Delete what?").
-**Action:** Always append a unique identifier (like index or ID) to `aria-label` for controls in list items (e.g., "Delete Class 1").
+## 2024-06-08 - Accessible Header Component
+**Learning:** For components that combine visual toggle switches and icon-only action buttons (like a header/toolbar), using standard ARIA attributes such as `aria-pressed` for toggles inside a `role="group"` container works better than `role="radio"` when full keyboard arrow navigation isn't implemented. Additionally, sighted users rely on native `title` tooltips for icon-only buttons, so those attributes should be preserved alongside `aria-label` for screen readers unless a custom accessible tooltip component is implemented.
+**Action:** Always maintain `title` alongside `aria-label` for standalone icon buttons. Use `aria-pressed` inside `role="group"` for simple visual toggles unless there's dedicated logic handling keyboard directional arrows to support strict `role="radiogroup"` behavior.
